@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6C63FF;
+  --color-secondary: #7F5AF0;
+  --color-dark-bg: #0B0B0F;
+  --color-dark-card: #16161D;
+  --color-accent: #00D4FF;
+  --color-success: #00C853;
+  --font-sans: "Inter", "Manrope", ui-sans-serif, system-ui;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b0b0f;
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom Selection Color */
+  ::selection {
+    background-color: rgba(108, 99, 255, 0.3);
+    color: #00D4FF;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0B0B0F;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #1e1e2d;
+    border-radius: 99px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6C63FF;
+  }
+}
+
+/* Glassmorphism utility classes */
+.glass-card {
+  background: rgba(22, 22, 29, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 30px rgba(108, 99, 255, 0.2);
+}
+
+/* Glowing blur background effects */
+.radial-grid {
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(108, 99, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 10% 20%, rgba(0, 212, 255, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(127, 90, 240, 0.08) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.radial-grid-light {
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(108, 99, 255, 0.04) 0%, transparent 60%),
+    radial-gradient(circle at 10% 20%, rgba(0, 212, 255, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(127, 90, 240, 0.04) 0%, transparent 50%),
+    linear-gradient(rgba(0, 0, 0, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Typing cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s infinite;
+  color: #00D4FF;
+  margin-left: 2px;
+}
